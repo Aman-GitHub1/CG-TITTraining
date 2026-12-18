@@ -1,0 +1,24 @@
+import java.util.Scanner;
+
+public class ClockAngle {
+    public static void main(String[] args) {
+
+
+        Scanner sc = new Scanner(System.in);
+        String input = sc.nextLine();
+        String [] parts = input.split(":");
+        int hour = Integer.parseInt(parts[0].trim());
+        int minute = Integer.parseInt(parts[1].trim());
+        double hourAngle = (hour % 12) * 30 + minute * 0.5;
+        double minuteAngle = minute * 6;
+
+        double angle = Math.abs(hourAngle - minuteAngle);
+
+        if( angle > 180){
+            angle = 360 - angle;
+        }
+        System.out.println(angle);
+
+
+    }
+}
